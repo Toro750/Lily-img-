@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For You — My Lily</title>
+<style>
+  :root {
+    --accent: #ff6ea6;
+    --text: #333;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fff5f8, #e6f2ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    max-width: 420px;
+    width: 90%;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .image-wrap {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    transition: all 1.5s ease;
+    filter: blur(12px) brightness(0.7);
+    transform: scale(1.05);
+  }
+
+  .bloom img {
+    filter: blur(0px) brightness(1);
+    transform: scale(1);
+  }
+
+  h1 {
+    color: var(--accent);
+    margin: 15px 0 8px;
+    font-size: 22px;
+  }
+
+  p {
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+
+  button {
+    background: linear-gradient(90deg, #ff7eb9, #ff65a3);
+    border: none;
+    color: white;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  button:hover {
+    opacity: 0.9;
+    transform: scale(1.03);
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    top: 10%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 14px 18px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    font-size: 15px;
+    color: var(--text);
+    animation: fadeIn 0.4s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translate(-50%, -10px);}
+    to {opacity: 1; transform: translate(-50%, 0);}
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="image-wrap" id="flowerBox">
+      <img src="98BCB355-F5EE-4945-AD70-398733EAE662.jpeg" alt="Lily Flower" />
+    </div>
+
+    <h1>For You, My Lily</h1>
+    <p>You are truly one of a kind — graceful, kind, and effortlessly beautiful, just like this lily.  
+    Even when you’re tired or low, you shine in your own soft way.</p>
+    <p>Remember, self-love isn’t about perfection — it’s about progress, and you’re doing amazing.</p>
+
+    <button id="bloomBtn">Make it Bloom</button>
+  </div>
+
+<script>
+  const flowerBox = document.getElementById('flowerBox');
+  const bloomBtn = document.getElementById('bloomBtn');
+
+  bloomBtn.addEventListener('click', () => {
+    flowerBox.classList.toggle('bloom');
+    if (flowerBox.classList.contains('bloom')) {
+      bloomBtn.textContent = "Beautiful, isn't it?";
+      showToast("Like this flower, you’re blooming beautifully 🌸");
+    } else {
+      bloomBtn.textContent = "Make it Bloom";
+    }
+  });
+
+  function showToast(text) {
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = text;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 4000);
+  }
+</script>
+
+</body>
+</html>
